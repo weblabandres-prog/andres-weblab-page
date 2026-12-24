@@ -3,15 +3,10 @@
    Sitio est\u00e1tico interactivo con cotizador y CTAs WhatsApp.
    ========================================================= */
 
-const WHATSAPP_NUMBER = "18296431565";
+const WHATSAPP_NUMBER = "18098937371";
 
 const DEFAULT_WHATSAPP_MESSAGE =
   "Hola, vi tu p\u00e1gina web y quiero informaci\u00f3n sobre dise\u00f1o web o mantenimiento para mi negocio.";
-
-const formatRD = (amount) => {
-  const rounded = Math.round(amount);
-  return "RD$" + rounded.toLocaleString("es-DO");
-};
 
 const buildWhatsappUrl = (message) => {
   const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
@@ -43,9 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const cotizadorForm = document.getElementById("cotizadorForm");
   const summaryList = document.getElementById("summaryList");
-  const totalProjectEl = document.getElementById("totalProject");
-  const totalMonthlyEl = document.getElementById("totalMonthly");
-  const totalMonthlyRow = document.getElementById("totalMonthlyRow");
   const sendQuoteBtn = document.getElementById("sendQuoteBtn");
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -263,123 +255,63 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------------- COTIZADOR ---------------- */
   if (cotizadorForm) {
-    const bumpAnimate = (el) => {
-      if (!el) return;
-      el.classList.remove("is-bumped");
-      // force reflow to re-trigger animation
-      void el.offsetWidth;
-      el.classList.add("is-bumped");
+    const selected = (name) =>
+      Array.from(cotizadorForm.querySelectorAll(`input[name="${name}"]:checked`), (input) => input.value);
+
+    const updateSummary = () => {
+      if (!summaryList) return;
+      const items = [
+        ...selected("base"),
+        ...selected("extra").map((extra) => `+ ${extra}`),
+        ...selected("maintenance"),
+        ...selected("urgency"),
+      ];
+      summaryList.innerHTML = items.map((item) => `<li><span>${item}</span></li>`).join("");
     };
 
-    const updateQuote = (animate = false) => {
-      const formData = new FormData(cotizadorForm);
-      const baseInput = cotizadorForm.querySelector('input[name="base"]:checked');
-      const maintenanceInput = cotizadorForm.querySelector('input[name="maintenance"]:checked');
-      const urgencyInput = cotizadorForm.querySelector('input[name="urgency"]:checked');
-      const extrasInputs = cotizadorForm.querySelectorAll('input[name="extra"]:checked');
-
-      const basePrice = baseInput ? Number(baseInput.dataset.price) || 0 : 0;
-      const baseLabel = baseInput ? baseInput.value : "";
-
-      const extras = [];
-      let extrasTotal = 0;
-      extrasInputs.forEach((input) => {
-        const price = Number(input.dataset.price) || 0;
-        extrasTotal += price;
-        extras.push({ label: input.value, price });
-      });
-
-      const multiplier = urgencyInput ? Number(urgencyInput.dataset.multiplier) || 1 : 1;
-      const urgencyLabel = urgencyInput ? urgencyInput.value : "";
-
-      const monthly = maintenanceInput ? Number(maintenanceInput.dataset.monthly) || 0 : 0;
-      const maintenanceLabel = maintenanceInput ? maintenanceInput.value : "";
-
-      const subtotal = basePrice + extrasTotal;
-      const projectTotal = subtotal * multiplier;
-
-      // Build summary list
-      const items = [];
-      if (baseLabel) items.push(`<li><span>${baseLabel}</span><strong>${formatRD(basePrice)}</strong></li>`);
-      extras.forEach((extra) => {
-        items.push(`<li><span>+ ${extra.label}</span><strong>${formatRD(extra.price)}</strong></li>`);
-      });
-      if (multiplier > 1) {
-        const surcharge = subtotal * (multiplier - 1);
-        items.push(`<li><span>Entrega express (+20%)</span><strong>${formatRD(surcharge)}</strong></li>`);
-      }
-      if (monthly > 0) {
-        items.push(`<li><span>${maintenanceLabel}</span><strong>${formatRD(monthly)}/mes</strong></li>`);
-      }
-
-      if (summaryList) {
-        summaryList.innerHTML = items.length
-          ? items.join("")
-          : '<li class="summary-empty">A\u00fan no seleccionas nada</li>';
-      }
-
-      if (totalProjectEl) {
-        totalProjectEl.textContent = formatRD(projectTotal);
-        if (animate) bumpAnimate(totalProjectEl);
-      }
-
-      if (totalMonthlyRow && totalMonthlyEl) {
-        if (monthly > 0) {
-          totalMonthlyRow.hidden = false;
-          totalMonthlyEl.textContent = formatRD(monthly) + "/mes";
-          if (animate) bumpAnimate(totalMonthlyEl);
-        } else {
-          totalMonthlyRow.hidden = true;
-        }
-      }
-
-      // Store data on the send button for later use
-      sendQuoteBtn?.setAttribute("data-project-total", String(projectTotal));
-      sendQuoteBtn?.setAttribute("data-monthly", String(monthly));
-      sendQuoteBtn?.setAttribute("data-base", baseLabel);
-      sendQuoteBtn?.setAttribute("data-extras", JSON.stringify(extras.map((e) => e.label)));
-      sendQuoteBtn?.setAttribute("data-maintenance", maintenanceLabel);
-      sendQuoteBtn?.setAttribute("data-urgency", urgencyLabel);
-    };
-
-    cotizadorForm.addEventListener("change", () => updateQuote(true));
-    cotizadorForm.addEventListener("input", () => updateQuote(true));
-
-    updateQuote(false);
+    cotizadorForm.addEventListener("change", updateSummary);
+    updateSummary();
 
     sendQuoteBtn?.addEventListener("click", () => {
-      const projectTotal = Number(sendQuoteBtn.getAttribute("data-project-total") || 0);
-      const monthly = Number(sendQuoteBtn.getAttribute("data-monthly") || 0);
-      const base = sendQuoteBtn.getAttribute("data-base") || "";
-      const extras = JSON.parse(sendQuoteBtn.getAttribute("data-extras") || "[]");
-      const maintenance = sendQuoteBtn.getAttribute("data-maintenance") || "";
-      const urgency = sendQuoteBtn.getAttribute("data-urgency") || "";
-
-      const lines = [
-        "Hola Andres, arm\u00e9 mi cotizaci\u00f3n desde la p\u00e1gina:",
+      const extras = selected("extra");
+      const message = [
+        "Hola Andres, quiero cotizar este proyecto:",
         "",
-        `\u2022 Tipo de proyecto: ${base}`,
-      ];
-
-      if (extras.length) {
-        lines.push("\u2022 Extras:");
-        extras.forEach((extra) => lines.push(`   - ${extra}`));
-      } else {
-        lines.push("\u2022 Extras: ninguno");
-      }
-
-      lines.push(`\u2022 Mantenimiento: ${maintenance}`);
-      lines.push(`\u2022 Entrega: ${urgency}`);
-      lines.push("");
-      lines.push(`Total estimado del proyecto: ${formatRD(projectTotal)}`);
-      if (monthly > 0) {
-        lines.push(`Mantenimiento mensual: ${formatRD(monthly)}/mes`);
-      }
-      lines.push("");
-      lines.push("Quisiera confirmar el alcance y los siguientes pasos. Gracias!");
-
-      const message = lines.join("\n");
+        `\u2022 Tipo de proyecto: ${selected("base")[0] || "No especificado"}`,
+        `\u2022 Extras: ${extras.length ? extras.join(", ") : "ninguno"}`,
+        `\u2022 Mantenimiento: ${selected("maintenance")[0] || "No especificado"}`,
+        `\u2022 Entrega: ${selected("urgency")[0] || "No especificado"}`,
+      ].join("\n");
       window.open(buildWhatsappUrl(message), "_blank", "noopener,noreferrer");
     });
   }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("demoForm");
+  if (!form) return;
+  const { biz, kind } = form.elements;
+  const color = () => form.querySelector('input[name="color"]:checked');
+  const set = (id, text) => (document.getElementById(id).textContent = text);
+  const update = () => {
+    const option = kind.selectedOptions[0];
+    set("demoName", biz.value.trim() || "Tu Negocio");
+    set("demoLine", option.dataset.line);
+    set("demoBtn", option.dataset.btn);
+    document.querySelector(".phone").style.setProperty("--c", color().value);
+  };
+  const logo = document.getElementById("demoLogo");
+  logo.addEventListener("change", () => {
+    const img = document.getElementById("demoImg");
+    const file = logo.files[0];
+    img.hidden = !file;
+    if (file) img.src = URL.createObjectURL(file);
+  });
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  update();
+  document.getElementById("demoSend").addEventListener("click", () => {
+    const message = `Hola Andres, quiero una página para mi negocio.\nNombre: ${biz.value.trim() || "por definir"}\nTipo: ${kind.value}\nColor: ${color().dataset.name}${logo.files[0] ? "\nTengo logo, te lo envío por aquí." : ""}`;
+    window.open(buildWhatsappUrl(message), "_blank", "noopener,noreferrer");
+  });
 });
