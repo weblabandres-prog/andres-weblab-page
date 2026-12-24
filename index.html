@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
   <script src="app.js?v=4" defer></script>
 
   <script type="application/ld+json">
@@ -63,18 +63,10 @@
         <span class="brand-name">Andres WebLab</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navegación principal">
-        <a href="#inicio" class="is-active" aria-current="page">Inicio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#proyecto">Proyectos</a>
-        <a href="#paquetes">Paquetes</a>
-        <a href="#cotizador">Cotizador</a>
-        <a href="#mantenimiento">Mantenimiento</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
+      <nav class="desktop-nav" aria-label="Navegación principal"><a href="index.html" class="is-active">Inicio</a><a href="proyectos.html">Proyectos</a><a href="paquetes.html">Paquetes</a><a href="cotizar.html">Cotizar</a><a href="contacto.html">Contacto</a></nav>
 
       <div class="nav-actions">
-        <a href="#cotizador" class="nav-cta">
+        <a href="cotizar.html#cotizador" class="nav-cta">
           <span>Cotizar ahora</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -101,26 +93,13 @@
           </button>
         </div>
 
-        <nav class="mobile-menu__nav" aria-label="Navegación móvil">
-          <a href="#inicio" class="mobile-link">Inicio</a>
-          <a href="#servicios" class="mobile-link">Servicios</a>
-          <a href="#proyecto" class="mobile-link">Proyectos</a>
-          <a href="#confianza" class="mobile-link">Resultados</a>
-          <a href="#proceso" class="mobile-link">Proceso</a>
-          <a href="#paquetes" class="mobile-link">Paquetes</a>
-          <a href="#cotizador" class="mobile-link">Cotizador</a>
-          <a href="#mantenimiento" class="mobile-link">Mantenimiento</a>
-          <a href="#faq" class="mobile-link">FAQ</a>
-          <a href="#contacto" class="mobile-link">Contacto</a>
-          <a href="#cotizador" class="btn btn-primary btn-full">Cotizar ahora</a>
-        </nav>
+        <nav class="mobile-menu__nav" aria-label="Navegación móvil"><a href="index.html" class="mobile-link is-active">Inicio</a><a href="proyectos.html" class="mobile-link">Proyectos</a><a href="paquetes.html" class="mobile-link">Paquetes</a><a href="cotizar.html" class="mobile-link">Cotizar</a><a href="contacto.html" class="mobile-link">Contacto</a></nav>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero" id="inicio">
+<section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-content reveal">
           <span class="eyebrow">
@@ -136,11 +115,11 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#cotizador" class="btn btn-primary">
+            <a href="cotizar.html#cotizador" class="btn btn-primary">
               <span>Cotizar mi proyecto</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="#paquetes" class="btn btn-secondary">Ver paquetes</a>
+            <a href="paquetes.html#paquetes" class="btn btn-secondary">Ver paquetes</a>
           </div>
 
           <div class="hero-features">
@@ -197,8 +176,7 @@
         </div>
       </div>
     </section>
-
-    <section class="section" id="demo">
+<section class="section" id="demo">
       <div class="container demo">
         <form class="demo__form" id="demoForm" onsubmit="return false">
           <h2>Mira tu página antes de pedirla</h2>
@@ -219,10 +197,7 @@
         </div>
       </div>
     </section>
-
-
-    <!-- SERVICIOS -->
-    <section class="section services-section" id="servicios">
+<section class="section services-section" id="servicios">
       <div class="container">
         <div class="section-heading section-heading--center reveal">
           <span class="section-kicker">SERVICIOS</span>
@@ -287,638 +262,8 @@
           </article>
         </div>
       </div>
-    </section>
-
-    <!-- RESULTADOS / CONFIANZA -->
-    <section class="section proof-section" id="confianza">
-      <div class="container proof-grid">
-        <div class="section-heading reveal">
-          <span class="section-kicker">RESULTADOS</span>
-          <h2>Una web profesional debe verse bien y facilitar la decisión</h2>
-          <p>
-            El cliente no debería adivinar qué haces, por qué confiar en ti o cómo contactarte.
-            Cada sección se ordena para responder rápido y llevarlo al próximo paso.
-          </p>
-        </div>
-
-        <div class="proof-cards">
-          <article class="proof-card reveal">
-            <strong>Contacto directo</strong>
-            <span>Botones conectados a WhatsApp con mensajes listos para reducir fricción.</span>
-          </article>
-          <article class="proof-card reveal">
-            <strong>Oferta más clara</strong>
-            <span>Textos ordenados para explicar servicios, beneficios y forma de trabajo.</span>
-          </article>
-          <article class="proof-card reveal">
-            <strong>Confianza visual</strong>
-            <span>Diseño moderno, limpio y consistente para que tu negocio se sienta serio desde el primer vistazo.</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUÉ RECIBES / DELIVERABLES -->
-    <section class="section deliverables-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">QUÉ RECIBES</span>
-          <h2>Una entrega completa, lista para publicar y compartir</h2>
-          <p>El objetivo es que salgas con una página clara, rápida y preparada para recibir clientes.</p>
-        </div>
-
-        <div class="deliverables-grid">
-          <article class="deliverable-card reveal">
-            <span class="deliverable-num">01</span>
-            <h3>Estructura comercial</h3>
-            <p>Información organizada para que el visitante entienda tu negocio rápido y llegue al contacto.</p>
-          </article>
-          <article class="deliverable-card reveal">
-            <span class="deliverable-num">02</span>
-            <h3>Diseño adaptado a tu marca</h3>
-            <p>Colores, secciones y ritmo visual pensados para el tipo de negocio que quieres mostrar.</p>
-          </article>
-          <article class="deliverable-card reveal">
-            <span class="deliverable-num">03</span>
-            <h3>Web responsive</h3>
-            <p>Se ve bien en celular, tablet y computadora, cuidando botones, textos e imágenes.</p>
-          </article>
-          <article class="deliverable-card reveal">
-            <span class="deliverable-num">04</span>
-            <h3>Contacto conectado</h3>
-            <p>WhatsApp, correo, Instagram o formulario con mensajes listos para recibir solicitudes.</p>
-          </article>
-          <article class="deliverable-card reveal">
-            <span class="deliverable-num">05</span>
-            <h3>Optimización básica</h3>
-            <p>Imágenes livianas, título, descripción, favicon y base técnica para compartir mejor.</p>
-          </article>
-          <article class="deliverable-card reveal">
-            <span class="deliverable-num">06</span>
-            <h3>Acompañamiento final</h3>
-            <p>Revisión de detalles, ajustes visuales y guía para usar la página después de la entrega.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section class="section section-dark" id="proyecto">
-      <div class="container split-grid">
-        <div class="section-copy reveal">
-          <span class="section-kicker">PROYECTOS</span>
-          <h2>Proyectos reales que puedes abrir</h2>
-          <p>
-            Cada página se construye con una estructura clara, una imagen visual fuerte
-            y botones visibles para que el cliente pueda escribir, reservar o cotizar sin complicarse.
-          </p>
-
-          <ul class="check-list">
-            <li>Diseño moderno con estilo premium.</li>
-            <li>Experiencia cuidada en celular, tablet y laptop.</li>
-            <li>Texto claro para explicar tu oferta sin confundir.</li>
-            <li>Botones conectados a WhatsApp o formulario.</li>
-          </ul>
-
-          <a href="#cotizador" class="btn btn-primary">
-            <span>Solicitar propuesta</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-
-        <div class="portfolio-stack reveal">
-          <figure class="portfolio-shot">
-            <a class="live" href="https://lapintabarbershop.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir La Pinta Barber">
-              <iframe src="https://lapintabarbershop.com/" title="Vista previa de La Pinta Barber" loading="lazy" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe>
-            </a>
-            <figcaption><strong>La Pinta Barber</strong><span>Barbería en Santo Domingo Este: agenda de citas y horas disponibles.</span><a href="https://lapintabarbershop.com/" target="_blank" rel="noopener noreferrer">Ver el sitio</a></figcaption>
-          </figure>
-          <figure class="portfolio-shot">
-            <a class="live" href="https://weblabandres-prog.github.io/MC-RACING-4K/" target="_blank" rel="noopener noreferrer" aria-label="Abrir MC RACING 4K">
-              <iframe src="https://weblabandres-prog.github.io/MC-RACING-4K/" title="Vista previa de MC RACING 4K" loading="lazy" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe>
-            </a>
-            <figcaption><strong>MC RACING 4K</strong><span>Tienda de motos en La Vega: catálogo y pedidos por WhatsApp.</span><a href="https://weblabandres-prog.github.io/MC-RACING-4K/" target="_blank" rel="noopener noreferrer">Ver el sitio</a></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESO -->
-    <section class="section process-section" id="proceso">
-      <div class="container">
-        <div class="section-heading section-heading--center reveal">
-          <span class="section-kicker">PROCESO</span>
-          <h2>Un proceso ordenado para pasar de idea a página lista</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-card reveal">
-            <span class="timeline-num">01</span>
-            <h3>Diagnóstico rápido</h3>
-            <p>Revisamos tu negocio, cliente ideal y la acción principal que quieres conseguir.</p>
-          </article>
-          <article class="timeline-card reveal">
-            <span class="timeline-num">02</span>
-            <h3>Contenido y estructura</h3>
-            <p>Definimos secciones, mensajes, servicios y fotos para que la web tenga intención.</p>
-          </article>
-          <article class="timeline-card reveal">
-            <span class="timeline-num">03</span>
-            <h3>Diseño y desarrollo</h3>
-            <p>Construyo una página rápida, moderna y adaptable a cualquier pantalla.</p>
-          </article>
-          <article class="timeline-card reveal">
-            <span class="timeline-num">04</span>
-            <h3>Revisión y entrega</h3>
-            <p>Ajustamos detalles, conectamos el contacto y queda lista para compartir.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAQUETES -->
-    <section class="section section-dark" id="paquetes">
-      <div class="container">
-        <div class="section-heading section-heading--center reveal">
-          <span class="section-kicker">PAQUETES</span>
-          <h2>Elige un punto de partida y escríbeme para cotizar</h2>
-          <p>Cada proyecto es distinto. La cotización depende del contenido, las secciones, la urgencia y las funciones que necesites.</p>
-        </div>
-
-        <div class="packages-grid">
-          <article class="package-card reveal">
-            <span class="package-meta">Inicio rápido</span>
-            <h3>Landing básica</h3>
-            <p>Para negocios que necesitan presencia clara, una oferta principal y contacto rápido.</p>
-            <ul class="check-list">
-              <li>Sección principal profesional.</li>
-              <li>Servicios y contacto.</li>
-              <li>Botón directo a WhatsApp.</li>
-              <li>Diseño responsive.</li>
-            </ul>
-            <a href="https://wa.me/18098937371" class="btn btn-secondary btn-full package-cta" target="_blank" rel="noopener noreferrer" data-whatsapp-message="Hola, quiero cotizar el paquete Landing básica.">
-              Cotizar este paquete
-            </a>
-          </article>
-
-          <article class="package-card package-card--featured reveal">
-            <div class="badge">
-              <span class="badge-dot" aria-hidden="true"></span>
-              Más recomendado
-            </div>
-            <span class="package-meta">Mejor balance</span>
-            <h3>Web negocio premium</h3>
-            <p>Para marcas que quieren una página más completa, confiable y preparada para vender mejor.</p>
-            <ul class="check-list">
-              <li>Inicio con diseño premium.</li>
-              <li>Servicios, beneficios y FAQ.</li>
-              <li>Contacto completo.</li>
-              <li>Estructura comercial.</li>
-            </ul>
-            <a href="https://wa.me/18098937371" class="btn btn-primary btn-full package-cta" target="_blank" rel="noopener noreferrer" data-whatsapp-message="Hola, quiero cotizar el paquete Web negocio premium.">
-              Cotizar este paquete
-            </a>
-          </article>
-
-          <article class="package-card reveal">
-            <span class="package-meta">Para crecer</span>
-            <h3>Catálogo digital</h3>
-            <p>Para mostrar productos o servicios de forma más amplia y recibir pedidos por WhatsApp.</p>
-            <ul class="check-list">
-              <li>Categorías visuales.</li>
-              <li>Productos organizados.</li>
-              <li>Botones directos a WhatsApp.</li>
-              <li>Base lista para crecer.</li>
-            </ul>
-            <a href="https://wa.me/18098937371" class="btn btn-secondary btn-full package-cta" target="_blank" rel="noopener noreferrer" data-whatsapp-message="Hola, quiero cotizar el paquete Catálogo digital.">
-              Cotizar este paquete
-            </a>
-          </article>
-
-          <article class="package-card package-card--custom reveal">
-            <div class="custom-package__copy">
-              <span class="package-meta">Servicio personalizado</span>
-              <h3>Proyecto a medida</h3>
-              <p>
-                Para negocios que necesitan algo más específico que una landing o catálogo:
-                una estructura especial, más secciones, integraciones o una experiencia hecha a la medida.
-              </p>
-            </div>
-
-            <ul class="check-list">
-              <li>Diagnóstico del objetivo y tipo de cliente.</li>
-              <li>Estructura personalizada según tu negocio.</li>
-              <li>Funciones o secciones especiales según alcance.</li>
-              <li>Propuesta clara antes de comenzar.</li>
-            </ul>
-
-            <div class="custom-package__action">
-              <a href="https://wa.me/18098937371" class="btn btn-primary btn-full package-cta" target="_blank" rel="noopener noreferrer" data-whatsapp-message="Hola, quiero cotizar un servicio personalizado para mi negocio.">
-                Cotizar a medida
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- COTIZADOR INTERACTIVO -->
-    <section class="section cotizador-section" id="cotizador">
-      <div class="container">
-        <div class="section-heading section-heading--center reveal">
-          <span class="section-kicker">PIDE TU COTIZACIÓN</span>
-          <h2>Arma tu proyecto y escríbeme para cotizar</h2>
-          <p>Elige el tipo de proyecto, los extras y el mantenimiento, y envíame tu selección por WhatsApp para prepararte la cotización.</p>
-        </div>
-
-        <form class="cotizador" id="cotizadorForm" aria-label="Cotizador interactivo">
-          <div class="cotizador-grid">
-            <div class="cotizador-options reveal">
-              <!-- PASO 1: TIPO DE PROYECTO -->
-              <fieldset class="quote-block">
-                <legend>
-                  <span class="quote-step">01</span>
-                  Tipo de proyecto
-                </legend>
-                <div class="quote-grid quote-grid--base">
-                  <label class="quote-radio">
-                    <input type="radio" name="base" value="Landing básica" checked />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Landing básica</span>
-                      <span class="quote-card__desc">Una página con servicios y contacto.</span>
-                    </div>
-                  </label>
-                  <label class="quote-radio">
-                    <input type="radio" name="base" value="Web negocio premium" />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Web negocio</span>
-                      <span class="quote-card__desc">Premium, completa, lista para vender.</span>
-                    </div>
-                  </label>
-                  <label class="quote-radio">
-                    <input type="radio" name="base" value="Catálogo digital" />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Catálogo digital</span>
-                      <span class="quote-card__desc">Productos / servicios + WhatsApp.</span>
-                    </div>
-                  </label>
-                </div>
-              </fieldset>
-
-              <!-- PASO 2: EXTRAS -->
-              <fieldset class="quote-block">
-                <legend>
-                  <span class="quote-step">02</span>
-                  Extras y funcionalidades
-                </legend>
-                <div class="quote-grid quote-grid--checks">
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Páginas adicionales" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Páginas adicionales</span>
-                      <span class="quote-check__desc">Cada sección o vista extra.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Galería de fotos" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Galería de fotos</span>
-                      <span class="quote-check__desc">Sección visual de tu negocio.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Formulario avanzado" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Formulario avanzado</span>
-                      <span class="quote-check__desc">Campos personalizados, validación.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Integración Instagram" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Feed de Instagram</span>
-                      <span class="quote-check__desc">Tus publicaciones embebidas.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Sección de blog" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Sección de blog</span>
-                      <span class="quote-check__desc">Noticias / tips de tu negocio.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="SEO básico" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">SEO básico</span>
-                      <span class="quote-check__desc">Aparecer en Google.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Multi-idioma (ES/EN)" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Multi-idioma</span>
-                      <span class="quote-check__desc">Español + inglés.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Animaciones premium" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Animaciones premium</span>
-                      <span class="quote-check__desc">Efectos de scroll y hover.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Reservas online" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Reservas online</span>
-                      <span class="quote-check__desc">Agendar desde la página.</span>
-                    </div>
-                  </label>
-                  <label class="quote-check">
-                    <input type="checkbox" name="extra" value="Pasarela de pagos" />
-                    <div class="quote-check__card">
-                      <span class="quote-check__title">Pasarela de pagos</span>
-                      <span class="quote-check__desc">Cobrar online (según servicio).</span>
-                    </div>
-                  </label>
-                </div>
-              </fieldset>
-
-              <!-- PASO 3: MANTENIMIENTO -->
-              <fieldset class="quote-block">
-                <legend>
-                  <span class="quote-step">03</span>
-                  Mantenimiento mensual
-                </legend>
-                <div class="quote-grid quote-grid--maint">
-                  <label class="quote-radio">
-                    <input type="radio" name="maintenance" value="Sin mantenimiento" checked />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Sin mantenimiento</span>
-                      <span class="quote-card__desc">Solo entrega del proyecto.</span>
-                    </div>
-                  </label>
-                  <label class="quote-radio">
-                    <input type="radio" name="maintenance" value="Mantenimiento básico" />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Mantenimiento básico</span>
-                      <span class="quote-card__desc">Soporte mensual, backups, cambios pequeños.</span>
-                    </div>
-                  </label>
-                  <label class="quote-radio">
-                    <input type="radio" name="maintenance" value="Mantenimiento + Hosting" />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Mantenimiento + Hosting</span>
-                      <span class="quote-card__desc">Lo anterior + hosting básico y SSL.</span>
-                    </div>
-                  </label>
-                </div>
-              </fieldset>
-
-              <!-- PASO 4: TIEMPO -->
-              <fieldset class="quote-block">
-                <legend>
-                  <span class="quote-step">04</span>
-                  Tiempo de entrega
-                </legend>
-                <div class="quote-grid quote-grid--urgency">
-                  <label class="quote-radio">
-                    <input type="radio" name="urgency" value="Estándar (7-14 días)" checked />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Estándar</span>
-                      <span class="quote-card__desc">Entrega entre 7 y 14 días.</span>
-                    </div>
-                  </label>
-                  <label class="quote-radio">
-                    <input type="radio" name="urgency" value="Express (3-5 días)" />
-                    <div class="quote-card">
-                      <span class="quote-card__title">Express</span>
-                      <span class="quote-card__desc">Entrega entre 3 y 5 días.</span>
-                    </div>
-                  </label>
-                </div>
-              </fieldset>
-            </div>
-
-            <!-- RESUMEN -->
-            <aside class="cotizador-summary reveal" aria-live="polite">
-              <div class="summary-card">
-                <div class="summary-card__head">
-                  <span class="summary-card__kicker">TU SOLICITUD</span>
-                  <h3>Resumen</h3>
-                </div>
-
-                <ul class="summary-list" id="summaryList">
-                  <!-- Se llena via JS -->
-                </ul>
-
-                <button type="button" class="btn btn-primary btn-full" id="sendQuoteBtn">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.5 11.5 0 0 0 3.5 20.5L2 22l1.6-.4A11.5 11.5 0 1 0 20.5 3.5Zm-8.5 17a9.4 9.4 0 0 1-4.8-1.3l-.3-.2-2.8.7.8-2.7-.2-.3a9.5 9.5 0 1 1 7.3 3.8Zm5.2-7.1c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-1 1.3c-.2.2-.4.3-.7.1a7.7 7.7 0 0 1-2.3-1.4 8.4 8.4 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6 0-.2 0-.4 0-.6-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.6 3.6 0 0 0-1 2.6c0 1.5 1.1 3 1.2 3.2.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.6.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
-                  Pedir cotización por WhatsApp
-                </button>
-
-                <small class="summary-disclaimer">
-                  Revisamos juntos el contenido y el alcance antes de darte la cotización.
-                </small>
-              </div>
-            </aside>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- MANTENIMIENTO -->
-    <section class="section section-dark maintenance-section" id="mantenimiento">
-      <div class="container">
-        <div class="section-heading section-heading--center reveal">
-          <span class="section-kicker">MANTENIMIENTO WEB</span>
-          <h2>Tu página puede quedar cuidada después de publicarla</h2>
-          <p>Soporte técnico mensual para mantener tu web estable, actualizada y lista para representar bien a tu negocio.</p>
-        </div>
-
-        <div class="maintenance-grid">
-          <article class="package-card maintenance-overview reveal">
-            <span class="package-meta">Soporte continuo</span>
-            <h3>Mantenimiento profesional</h3>
-            <p>Ideal para páginas existentes o proyectos nuevos que necesitan la parte técnica organizada desde el inicio.</p>
-            <ul class="check-list">
-              <li>Revisión mensual de la página.</li>
-              <li>Backups preventivos.</li>
-              <li>Corrección de errores pequeños.</li>
-              <li>Soporte básico por WhatsApp.</li>
-            </ul>
-            <a href="https://wa.me/18098937371" class="btn btn-secondary btn-full package-cta" target="_blank" rel="noopener noreferrer" data-whatsapp-message="Hola, quiero información sobre mantenimiento web para mi página.">
-              Consultar mantenimiento
-            </a>
-          </article>
-
-          <article class="package-card reveal">
-            <span class="package-meta">Para web activa</span>
-            <h3>Mantenimiento básico</h3>
-            <p>Para clientes que ya tienen hosting funcionando y quieren soporte mensual.</p>
-            <ul class="check-list">
-              <li>Actualizaciones básicas cuando aplique.</li>
-              <li>Backup mensual preventivo.</li>
-              <li>Hasta 2 cambios simples al mes.</li>
-              <li>Revisión de enlaces y formularios.</li>
-            </ul>
-            <a href="https://wa.me/18098937371" class="btn btn-secondary btn-full package-cta" target="_blank" rel="noopener noreferrer" data-whatsapp-message="Hola, quiero cotizar el plan Mantenimiento básico.">
-              Quiero este plan
-            </a>
-          </article>
-
-          <article class="package-card package-card--featured reveal">
-            <div class="badge">
-              <span class="badge-dot" aria-hidden="true"></span>
-              Recomendado
-            </div>
-            <span class="package-meta">Todo configurado</span>
-            <h3>Mantenimiento + Hosting</h3>
-            <p>Para entregar la parte técnica configurada y lista para usar.</p>
-            <ul class="check-list">
-              <li>Todo lo incluido en el plan básico.</li>
-              <li>Hosting básico para la página web.</li>
-              <li>Configuración de SSL cuando aplique.</li>
-              <li>Configuración básica de dominio y DNS.</li>
-            </ul>
-            <a href="https://wa.me/18098937371" class="btn btn-primary btn-full package-cta" target="_blank" rel="noopener noreferrer" data-whatsapp-message="Hola, quiero cotizar el plan Mantenimiento + Hosting configurado.">
-              Quiero este plan
-            </a>
-          </article>
-        </div>
-
-        <div class="maintenance-note reveal">
-          <strong>Importante:</strong>
-          <span>
-            Dominio anual, correos corporativos, licencias, urgencias, migraciones completas, rediseños, funciones nuevas y limpieza de malware se cotizan aparte. La configuración inicial compleja también se cotiza aparte, cuando aplique.
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section faq-section" id="faq">
-      <div class="container">
-        <div class="section-heading section-heading--center reveal">
-          <span class="section-kicker">FAQ</span>
-          <h2>Preguntas frecuentes</h2>
-          <p>Si tu duda no aparece aquí, escríbeme por WhatsApp y te respondo directo.</p>
-        </div>
-
-        <div class="faq-list reveal">
-          <details>
-            <summary>¿La página se verá bien en celular?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí. El diseño se trabaja primero pensando en una experiencia clara en celular, tablet y computadora.</p>
-          </details>
-          <details>
-            <summary>¿Puede conectarse a WhatsApp?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí. Los botones y formularios pueden abrir WhatsApp con un mensaje listo para enviar.</p>
-          </details>
-          <details>
-            <summary>¿Sirve para un negocio pequeño?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí. Una web clara ayuda a que un negocio local se vea más confiable y reciba solicitudes con menos fricción.</p>
-          </details>
-          <details>
-            <summary>¿Se puede adaptar a mi marca?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí. Se puede adaptar a barberías, tiendas, salones, marcas personales, servicios profesionales y más.</p>
-          </details>
-          <details>
-            <summary>¿Cuánto tarda una página?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Depende del alcance, pero una landing o web de negocio suele tomar entre 7 y 14 días después de definir el contenido.</p>
-          </details>
-          <details>
-            <summary>¿Qué necesito para empezar?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Una idea clara del negocio, servicios, fotos si tienes, datos de contacto y referencias visuales si quieres un estilo específico.</p>
-          </details>
-          <details>
-            <summary>¿Puedo pedir un servicio personalizado?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí. Si necesitas una web con estructura, secciones o funciones especiales, se revisa el alcance y se prepara una cotización a medida.</p>
-          </details>
-          <details>
-            <summary>¿Ofreces mantenimiento después de entregar la página?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí. Hay planes mensuales para revisión, backups, actualizaciones básicas, cambios pequeños, soporte por WhatsApp y hosting básico opcional.</p>
-          </details>
-          <details>
-            <summary>¿El dominio y los correos están incluidos?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>No por defecto. Dominio, correos corporativos, licencias y servicios externos se cotizan aparte para que el alcance quede claro desde el inicio.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="section section-dark" id="contacto">
-      <div class="container contact-grid">
-        <div class="section-copy reveal">
-          <span class="section-kicker">CONTACTO</span>
-          <h2>Cuéntame qué necesitas y te respondo con una propuesta clara</h2>
-          <p>
-            Puedes escribirme para una página nueva, rediseño, catálogo digital o mantenimiento mensual.
-            Revisamos el alcance y te digo la mejor forma de empezar.
-          </p>
-
-          <div class="contact-tags">
-            <span>Diseño personalizado</span>
-            <span>Mantenimiento web</span>
-            <span>Atención directa</span>
-            <span>Propuesta clara</span>
-          </div>
-
-          <address class="contact-info">
-            <a href="mailto:weblabandres@gmail.com">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 7 9-7" stroke="currentColor" stroke-width="1.8"/></svg>
-              weblabandres@gmail.com
-            </a>
-            <a href="https://wa.me/18098937371" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.5 11.5 0 0 0 3.5 20.5L2 22l1.6-.4A11.5 11.5 0 1 0 20.5 3.5Zm-8.5 17a9.4 9.4 0 0 1-4.8-1.3l-.3-.2-2.8.7.8-2.7-.2-.3a9.5 9.5 0 1 1 7.3 3.8Z"/></svg>
-              +1 (809) 893-7371
-            </a>
-            <a href="https://instagram.com/andresweblab" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg>
-              @andresweblab
-            </a>
-          </address>
-        </div>
-
-        <form class="contact-form reveal" id="contactForm">
-          <div class="form-row">
-            <label>
-              <span>Nombre</span>
-              <input type="text" name="name" placeholder="Tu nombre" required />
-            </label>
-            <label>
-              <span>WhatsApp</span>
-              <input type="tel" name="phone" placeholder="Tu número" required />
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label>
-              <span>Correo</span>
-              <input type="email" name="email" placeholder="tunegocio@email.com" required />
-            </label>
-            <label>
-              <span>Tipo de proyecto</span>
-              <input type="text" name="projectType" placeholder="Landing, catálogo, rediseño..." />
-            </label>
-          </div>
-
-          <label>
-            <span>Cuéntame tu idea</span>
-            <textarea name="message" placeholder="Necesito una web para mi negocio, quiero mejorar mi página actual o busco mantenimiento..." required></textarea>
-          </label>
-
-          <button type="submit" class="btn btn-primary btn-full">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.5 11.5 0 0 0 3.5 20.5L2 22l1.6-.4A11.5 11.5 0 1 0 20.5 3.5Zm-8.5 17a9.4 9.4 0 0 1-4.8-1.3l-.3-.2-2.8.7.8-2.7-.2-.3a9.5 9.5 0 1 1 7.3 3.8Z"/></svg>
-            Enviar por WhatsApp
-          </button>
-
-          <small>Al enviar, se abrirá WhatsApp con tu solicitud lista para mandar.</small>
-        </form>
-      </div>
-    </section>
-  </main>
+    </section><section class="section cta"><div class="container"><h2>¿Listo para tu página?</h2><a class="btn btn-primary" href="cotizar.html">Cotizar mi proyecto</a></div></section>
+</main>
 
   <footer class="footer">
     <div class="container footer-inner">
@@ -929,13 +274,7 @@
         <span class="brand-name">Andres WebLab</span>
       </a>
 
-      <div class="footer-links">
-        <a href="#servicios">Servicios</a>
-        <a href="#paquetes">Paquetes</a>
-        <a href="#cotizador">Cotizador</a>
-        <a href="#mantenimiento">Mantenimiento</a>
-        <a href="#faq">FAQ</a>
-      </div>
+      <div class="footer-links"><a href="index.html" class="is-active">Inicio</a><a href="proyectos.html">Proyectos</a><a href="paquetes.html">Paquetes</a><a href="cotizar.html">Cotizar</a><a href="contacto.html">Contacto</a></div>
 
       <div class="footer-right">
         <span>Jonathan Andres · República Dominicana</span>
